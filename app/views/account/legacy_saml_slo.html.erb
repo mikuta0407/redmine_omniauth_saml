@@ -1,0 +1,21 @@
+<div id="saml-logout-forward">
+  <%= form_tag @saml_forward_path, method: :post, id: 'saml-legacy-slo-form' do %>
+    <% @saml_forward_params.each do |key, value| %>
+      <%= hidden_field_tag key, value %>
+    <% end %>
+    <%= submit_tag l(:button_submit), name: nil %>
+  <% end %>
+</div>
+
+<%= javascript_tag <<~JS.squish
+  (function() {
+    var form = document.getElementById('saml-legacy-slo-form');
+    if (!form) return;
+    if (typeof form.requestSubmit === 'function') {
+      form.requestSubmit();
+    } else {
+      form.submit();
+    }
+  })();
+JS
+%>

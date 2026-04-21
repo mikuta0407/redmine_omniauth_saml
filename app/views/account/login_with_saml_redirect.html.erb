@@ -1,0 +1,13 @@
+<% content_for :header_tags do %>
+  <%= stylesheet_link_tag 'login', plugin: 'redmine_omniauth_saml' %>
+<% end %>
+
+<div id="saml-login">
+  <%= render partial: 'redmine_omniauth_saml/saml_sign_in_form',
+             locals: {
+               provider: @saml_provider,
+               origin: @saml_origin,
+               form_id: 'saml-login-redirect-form',
+               auto_submit: true
+             } %>
+</div>

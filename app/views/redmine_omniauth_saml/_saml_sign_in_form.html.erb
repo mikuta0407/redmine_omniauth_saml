@@ -1,0 +1,19 @@
+<%= form_tag sign_in_path(provider: provider), method: :post, id: form_id do %>
+  <%= hidden_field_tag :origin, origin if origin.present? %>
+  <%= submit_tag label_for_saml_login, name: nil %>
+<% end %>
+
+<% if auto_submit %>
+  <%= javascript_tag <<~JS.squish
+    (function() {
+      var form = document.getElementById(#{form_id.to_json});
+      if (!form) return;
+      if (typeof form.requestSubmit === 'function') {
+        form.requestSubmit();
+      } else {
+        form.submit();
+      }
+    })();
+  JS
+  %>
+<% end %>

@@ -5,7 +5,13 @@
 <% end %>
 
 <div id="saml-login">
-  <%= link_to label_for_saml_login, :controller => "account", :action => "login_with_saml_redirect", :provider => "saml", :origin => back_url %>
+  <%= render partial: 'redmine_omniauth_saml/saml_sign_in_form',
+             locals: {
+               provider: 'saml',
+               origin: (back_url.presence || params[:origin].presence || params[:back_url].presence),
+               form_id: 'saml-login-form',
+               auto_submit: false
+             } %>
 </div>
 
 <% end %>

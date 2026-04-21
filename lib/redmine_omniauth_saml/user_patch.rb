@@ -35,4 +35,4 @@ module RedmineOmniauthSaml::UserPatch
 
 end
 
-User.prepend(RedmineOmniauthSaml::UserPatch)
+User.prepend(RedmineOmniauthSaml::UserPatch) unless User.ancestors.include?(RedmineOmniauthSaml::UserPatch)
