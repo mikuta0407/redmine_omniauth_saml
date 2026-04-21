@@ -1,26 +1,29 @@
 RedmineOmniauthSaml::Base.configure do |config|
   config.saml = {
-    :assertion_consumer_service_url => "http://redmine.example.com/auth/saml/callback", # OmniAuth callback URL
-    :issuer                         => "http://redmine.example.com/saml/metadata",      # The issuer name / entity ID. Must be an URI as per SAML 2.0 spec.
-    :single_logout_service_url      => "http://redmine.example.com/auth/saml/sls",      # The SLS (logout) callback URL
-    :idp_sso_target_url             => "http://sso.desarrollo.unlp.edu.ar/saml2/idp/SSOService.php", # SSO login endpoint
-    :idp_cert_fingerprint           => "certificate fingerprint", # SSO ssl certificate fingerprint
-    # Alternatively, specify the full certifiate:
-    #:idp_cert                       => "-----BEGIN CERTIFICATE-----\n...\n-----END CERTIFICATE-----",
-    :name_identifier_format         => "urn:oasis:names:tc:SAML:2.0:nameid-format:persistent",
-    :signout_url                    => "http://sso.example.com/saml2/idp/SingleLogoutService.php?ReturnTo=", # Optional signout URL, not supported by all identity providers
-    :idp_slo_target_url             => "http://sso.example.com/saml2/idp/SingleLogoutService.php",
-    :name_identifier_value          => "mail", # Which redmine field is used as name_identifier_value for SAML logout
-    :attribute_mapping              => {
-    # How will we map attributes from SSO to redmine attributes
-      :login      => 'extra.raw_info.username',
-      :mail       => 'extra.raw_info.email',
-      :firstname  => 'extra.raw_info.firstname',
-      :lastname   => 'extra.raw_info.firstname'
+    assertion_consumer_service_url: 'https://redmine.example.com/auth/saml/callback',
+    sp_entity_id: 'https://redmine.example.com/saml/metadata',
+    single_logout_service_url: 'https://redmine.example.com/auth/saml/slo',
+    idp_sso_service_url: 'https://idp.example.com/sso',
+    idp_slo_service_url: 'https://idp.example.com/slo',
+    idp_cert_fingerprint: 'certificate fingerprint',
+    # Alternatively, specify the full certificate:
+    # idp_cert: "-----BEGIN CERTIFICATE-----\n...\n-----END CERTIFICATE-----",
+    name_identifier_format: 'urn:oasis:names:tc:SAML:2.0:nameid-format:persistent',
+    uid_attribute: 'uid',
+    attribute_statements: {
+      email: ['mail', 'email'],
+      first_name: ['givenName', 'first_name'],
+      last_name: ['sn', 'last_name']
+    },
+    attribute_mapping: {
+      login: 'uid',
+      mail: 'info.email',
+      firstname: 'info.first_name',
+      lastname: 'info.last_name'
     }
   }
 
   config.on_login do |omniauth_hash, user|
-    # Implement any hook you want here
+    # Implement any hook you want here.
   end
 end
